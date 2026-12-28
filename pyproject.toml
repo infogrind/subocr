@@ -1,0 +1,38 @@
+[project]
+name = "subocr"
+version = "0.1.0"
+description = "Convert the image-based (PGS) subtitles of a movie to SRT with OCR"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Marius Kleiner" }]
+requires-python = ">=3.13"
+dependencies = [
+    "pyobjc-framework-quartz>=13.1",
+    "pyobjc-framework-vision>=13.1",
+]
+
+[project.urls]
+Repository = "https://github.com/infogrind/subocr"
+
+[project.scripts]
+subocr = "subocr.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+
+[tool.ruff]
+line-length = 100
+
+# PyObjC modules load their contents lazily, which no type checker can see.
+[[tool.ty.overrides]]
+include = ["src/subocr/ocr.py", "tests/conftest.py"]
+rules = { missing-module-member = "ignore" }
