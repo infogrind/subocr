@@ -6,10 +6,17 @@ SRT text file, using the OCR built into macOS. Everything runs locally.
 
 ## Installation
 
-You need macOS, [uv](https://docs.astral.sh/uv/) and `ffmpeg`:
+With [Homebrew](https://brew.sh), on macOS:
 
 ```sh
-brew install uv ffmpeg
+brew install infogrind/tap/subocr
+```
+
+This also installs `ffmpeg`. Alternatively, with
+[uv](https://docs.astral.sh/uv/):
+
+```sh
+brew install ffmpeg
 uv tool install git+https://github.com/infogrind/subocr
 ```
 
